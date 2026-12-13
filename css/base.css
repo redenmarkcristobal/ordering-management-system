@@ -1,0 +1,7 @@
+@import url('./typography.css');
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}

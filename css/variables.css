@@ -1,0 +1,168 @@
+/* ==========================================================================
+   Ordering-Management-System — Design System Tokens (css/variables.css)
+   Editorial Sneaker E-Commerce Palette, Typography & Motion Standards
+   ========================================================================== */
+
+:root {
+  /* ------------------------------------------------------------------------
+     1. Brand & Editorial Color Palette
+     ------------------------------------------------------------------------ */
+  --color-forest-green: #1F3D2B;      /* Primary brand anchor & deep editorial surfaces */
+  --color-forest-green-deep: #152B1E; /* Darkened press/hover state for forest surfaces */
+  --color-forest-green-soft: #2B523B; /* Subtle border or secondary forest accent */
+
+  --color-cream: #E8DCC4;             /* Primary warm editorial canvas & light ink */
+  --color-cream-muted: #DDD0B5;       /* Recessed surface / subtle divider on light */
+
+  --color-terracotta: #C96F4F;        /* Primary CTA accent & editorial highlights */
+  --color-terracotta-hover: #B25B3C;  /* Hover state for terracotta actions */
+  --color-terracotta-soft: rgba(201, 111, 79, 0.14);
+
+  /* Editorial Neutrals (Off-White, Charcoal, Muted Neutrals) */
+  --color-off-white: #F7F4EE;         /* Crisp paper-like off-white surface */
+  --color-charcoal: #1E1E1C;          /* Primary body & heading ink on light surfaces */
+  --color-charcoal-soft: #363532;     /* Secondary ink / high-contrast control border */
+
+  --color-neutral-100: #EFEAE0;       /* Soft gallery/card backing */
+  --color-neutral-200: #D8CFC0;       /* Hairline rule / editorial border */
+  --color-neutral-400: #9A9284;       /* Muted label / placeholder / caption text */
+  --color-neutral-600: #5E5A52;       /* Muted secondary copy & metadata */
+
+  /* Semantic Aliases for Page Modules */
+  --color-forest: var(--color-forest-green);
+  --color-surface: #FFFFFF;
+  --color-cream-light: #FBF8F2;
+  --color-border: var(--color-neutral-200);
+  --color-ink-muted: var(--color-neutral-600);
+
+  /* Semantic Feedback Tokens (Editorial, Restrained) */
+  --color-success-bg: #E4EFE8;
+  --color-success-ink: #1F3D2B;
+  --color-success-border: #2B523B;
+
+  --color-error-bg: #F9EAE5;
+  --color-error-ink: #8E371B;
+  --color-error-border: #C96F4F;
+
+  --color-warning-bg: #F6EFE0;
+  --color-warning-ink: #6D4C16;
+  --color-warning-border: #B58938;
+
+  /* ------------------------------------------------------------------------
+     2. Typography Families, Weights & Scale
+     ------------------------------------------------------------------------ */
+  --font-display: "Ledger", Georgia, "Times New Roman", serif;
+  --font-sans: "Satoshi", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  /* Font Weights */
+  --weight-light: 300;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-bold: 700;
+  --weight-black: 900;
+
+  /* Fluid Editorial Type Scale */
+  --text-xs: 0.75rem;      /* 12px — captions, SKU codes, tags */
+  --text-sm: 0.875rem;     /* 14px — UI controls, table cells, helper copy */
+  --text-base: 1rem;       /* 16px — primary body reading size */
+  --text-md: 1.125rem;     /* 18px — lead copy, product subtitle */
+  --text-lg: 1.5rem;       /* 24px — section subheadings / card titles */
+  --text-xl: 2.25rem;      /* 36px — major section headings */
+  --text-2xl: 3.25rem;     /* 52px — editorial display headings */
+  --text-3xl: 4.25rem;     /* 68px — hero display scale */
+
+  /* Line Heights & Tracking */
+  --leading-tight: 1.1;
+  --leading-snug: 1.25;
+  --leading-normal: 1.55;
+  --leading-relaxed: 1.7;
+
+  --tracking-tight: -0.025em;
+  --tracking-normal: 0em;
+  --tracking-wide: 0.04em;
+  --tracking-caps: 0.12em;
+
+  /* ------------------------------------------------------------------------
+     3. Layout, Spacing & Restrained Editorial Geometry
+     ------------------------------------------------------------------------ */
+  --container-max: 1360px;
+  --container-narrow: 920px;
+  --gutter: 1.5rem;
+
+  --space-1: 0.25rem;   /* 4px */
+  --space-2: 0.5rem;    /* 8px */
+  --space-3: 0.75rem;   /* 12px */
+  --space-4: 1rem;      /* 16px */
+  --space-6: 1.5rem;    /* 24px */
+  --space-8: 2rem;      /* 32px */
+  --space-12: 3rem;     /* 48px */
+  --space-16: 4rem;     /* 64px */
+  --space-24: 6rem;     /* 96px */
+
+  /* Editorial Borders & Corner Radii (Avoid excessive rounded cards) */
+  --radius-none: 0px;
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 12px;
+  --radius-xl: 18px;
+  --radius-pill: 999px; /* Reserved strictly for small status badges/pills */
+
+  --border-width: 1px;
+  --border-hairline: var(--border-width) solid var(--color-neutral-200);
+  --border-strong: var(--border-width) solid var(--color-charcoal);
+
+  /* Crisp Editorial Elevation (No heavy/generic drop shadows) */
+  --shadow-none: none;
+  --shadow-subtle: 0 4px 16px rgba(30, 30, 28, 0.06);
+  --shadow-sm: 0 6px 20px rgba(31, 61, 43, 0.06);
+  --shadow-md: 0 10px 26px rgba(31, 61, 43, 0.09);
+  --shadow-overlay: 0 12px 32px rgba(30, 30, 28, 0.14);
+
+  /* ------------------------------------------------------------------------
+     3b. Floating Hover Elevation — Layered, Natural Shadows
+     ------------------------------------------------------------------------ */
+  /* Resting: barely-there contact shadow */
+  --float-rest: 0 1px 2px rgba(21, 43, 30, 0.05),
+                0 4px 12px rgba(21, 43, 30, 0.05);
+  /* Hover: element rises, soft ambient + deeper directional shadow */
+  --float-hover: 0 2px 4px rgba(21, 43, 30, 0.06),
+                 0 12px 24px rgba(21, 43, 30, 0.08),
+                 0 28px 56px rgba(21, 43, 30, 0.10);
+  /* Hover on dark (forest) surfaces */
+  --float-hover-dark: 0 2px 4px rgba(8, 18, 12, 0.18),
+                      0 16px 32px rgba(8, 18, 12, 0.28),
+                      0 32px 64px rgba(8, 18, 12, 0.22);
+  /* Floating CTA / control lift */
+  --float-control: 0 6px 14px rgba(31, 61, 43, 0.16),
+                   0 14px 30px rgba(31, 61, 43, 0.14);
+
+  /* ------------------------------------------------------------------------
+     4. Animation Standards & Hover Timing
+     ------------------------------------------------------------------------ */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-standard: cubic-bezier(0.25, 0.8, 0.25, 1);
+  --ease-spring: cubic-bezier(0.34, 1.36, 0.64, 1);
+
+  --duration-fast: 140ms;
+  --duration-base: 240ms;
+  --duration-slow: 420ms;
+  --duration-float: 480ms; /* Floating hover rise/settle */
+
+  --transition-colors: color var(--duration-fast) var(--ease-standard),
+                       background-color var(--duration-fast) var(--ease-standard),
+                       border-color var(--duration-fast) var(--ease-standard);
+  --transition-transform: transform var(--duration-base) var(--ease-editorial);
+  --transition-media: transform var(--duration-slow) var(--ease-editorial),
+                      opacity var(--duration-base) var(--ease-standard);
+
+  /* ------------------------------------------------------------------------
+     5. Z-Index Layers
+     ------------------------------------------------------------------------ */
+  --z-base: 1;
+  --z-elevated: 10;
+  --z-sticky: 30;
+  --z-header: 50;
+  --z-backdrop: 90;
+  --z-modal: 100;
+  --z-toast: 120;
+}

@@ -1,0 +1,201 @@
+/**
+ * ANY STEP ANY STYLE — Interactive Shoe Carousel Styles
+ * File: css/carousel.css
+ */
+
+.shoe-carousel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4, 1rem);
+}
+
+.shoe-carousel__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3, 0.75rem);
+}
+
+.shoe-carousel__controls {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2, 0.5rem);
+}
+
+.shoe-carousel__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  border: 1px solid var(--color-forest, #1f3d2b);
+  background-color: var(--color-surface, #ffffff);
+  color: var(--color-forest, #1f3d2b);
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.shoe-carousel__btn:hover:not(:disabled) {
+  background-color: var(--color-forest, #1f3d2b);
+  color: var(--color-cream, #e8dcc4);
+}
+
+.shoe-carousel__btn:focus-visible {
+  outline: 3px solid rgba(31, 61, 43, 0.35);
+  outline-offset: 2px;
+}
+
+.shoe-carousel__btn:disabled {
+  opacity: 0.32;
+  cursor: not-allowed;
+}
+
+/*
+ * Track: horizontal scroller with drag + momentum + snap (js/carousel.js).
+ * Vertical/horizontal padding keeps lifted cards and their layered shadows
+ * from being clipped by the overflow container.
+ */
+.shoe-carousel__track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - (var(--space-6, 1.5rem) * 2)) / 3);
+  gap: var(--space-6, 1.5rem);
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x proximity;
+  scroll-behavior: smooth;
+  scroll-padding-inline: 2px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(31, 61, 43, 0.35) transparent;
+  /* Shadow bleed room: negative margins cancel the extra space visually */
+  padding: 14px 6px 34px;
+  margin: -14px -6px -34px;
+  touch-action: pan-y pinch-zoom;
+  cursor: grab;
+  user-select: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Subtle, slim scrollbar affordance for the track */
+.shoe-carousel__track::-webkit-scrollbar {
+  height: 6px;
+}
+
+.shoe-carousel__track::-webkit-scrollbar-track {
+  background-color: rgba(31, 61, 43, 0.07);
+  border-radius: 999px;
+}
+
+.shoe-carousel__track::-webkit-scrollbar-thumb {
+  background-color: rgba(31, 61, 43, 0.34);
+  border-radius: 999px;
+}
+
+.shoe-carousel__track::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(31, 61, 43, 0.55);
+}
+
+.shoe-carousel.is-dragging .shoe-carousel__track {
+  cursor: grabbing;
+  scroll-snap-type: none;
+  scroll-behavior: auto;
+}
+
+.shoe-carousel__item {
+  scroll-snap-align: start;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-surface, #ffffff);
+  border: 1px solid var(--color-border, #d8cfc0);
+  border-radius: var(--radius-lg, 12px);
+  overflow: hidden;
+}
+
+.shoe-carousel__item a,
+.shoe-carousel__item img {
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+.shoe-carousel__media {
+  display: block;
+  aspect-ratio: 4 / 3;
+  width: 100%;
+  overflow: hidden;
+  padding: 0.85rem;
+  background-color: #ffffff;
+}
+
+.shoe-carousel__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  display: block;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.shoe-carousel__body {
+  padding: var(--space-4, 1rem) var(--space-5, 1.25rem) var(--space-5, 1.25rem);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2, 0.5rem);
+  flex: 1;
+}
+
+.shoe-carousel__footer {
+  margin-top: auto;
+  padding-top: var(--space-3, 0.75rem);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-2, 0.5rem);
+  border-top: 1px solid var(--color-border, #e5dec9);
+}
+
+/* Draggable affordance: images never select while dragging */
+.shoe-carousel__track img {
+  pointer-events: none;
+}
+
+.shoe-carousel__track a {
+  pointer-events: auto;
+}
+
+@media (max-width: 960px) {
+  .shoe-carousel__track {
+    grid-auto-columns: calc((100% - var(--space-4, 1rem)) / 2);
+    gap: var(--space-4, 1rem);
+  }
+}
+
+@media (max-width: 600px) {
+  .shoe-carousel__track {
+    grid-auto-columns: 84%;
+    gap: var(--space-3, 0.75rem);
+    padding: 12px 4px 30px;
+    margin: -12px -4px -30px;
+  }
+
+  .shoe-carousel__btn {
+    width: 2.4rem;
+    height: 2.4rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shoe-carousel__track {
+    scroll-behavior: auto;
+    scroll-snap-type: none;
+  }
+
+  .shoe-carousel__btn {
+    transition: none;
+  }
+}

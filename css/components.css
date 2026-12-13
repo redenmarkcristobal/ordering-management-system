@@ -1,0 +1,976 @@
+/* ==========================================================================
+   Ordering-Management-System — UI Components & Editorial Patterns
+   File: css/components.css
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Layout Containers & Editorial Section Rhythm
+   -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.container--narrow {
+  max-width: var(--container-narrow);
+}
+
+.section {
+  padding-block: var(--space-16);
+}
+
+.section--forest {
+  background-color: var(--color-forest-green);
+  color: var(--color-cream);
+}
+
+.section--cream {
+  background-color: var(--color-cream);
+  color: var(--color-charcoal);
+}
+
+.section--surface {
+  background-color: var(--color-neutral-100);
+  color: var(--color-charcoal);
+}
+
+.divider-hairline {
+  border: 0;
+  border-top: var(--border-hairline);
+  margin-block: var(--space-8);
+}
+
+/* --------------------------------------------------------------------------
+   2. Buttons & Action Controls
+   -------------------------------------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  padding: 0.75rem 1.5rem;
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  transition: var(--transition-colors), var(--transition-transform);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  opacity: 0.45;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* Primary Terracotta CTA */
+.btn--primary {
+  background-color: var(--color-terracotta);
+  border-color: var(--color-terracotta);
+  color: var(--color-off-white);
+}
+
+.btn--primary:hover,
+.btn--primary:focus-visible {
+  background-color: var(--color-terracotta-hover);
+  border-color: var(--color-terracotta-hover);
+}
+
+/* Forest Green Editorial Button */
+.btn--forest {
+  background-color: var(--color-forest-green);
+  border-color: var(--color-forest-green);
+  color: var(--color-cream);
+}
+
+.btn--forest:hover,
+.btn--forest:focus-visible {
+  background-color: var(--color-forest-green-deep);
+  border-color: var(--color-forest-green-deep);
+}
+
+/* Outlined Buttons (Light & Dark Contexts) */
+.btn--outline {
+  background-color: transparent;
+  border-color: var(--color-charcoal);
+  color: var(--color-charcoal);
+}
+
+.btn--outline:hover,
+.btn--outline:focus-visible {
+  background-color: var(--color-charcoal);
+  color: var(--color-off-white);
+}
+
+.btn--outline-light {
+  background-color: transparent;
+  border-color: var(--color-cream);
+  color: var(--color-cream);
+}
+
+.btn--outline-light:hover,
+.btn--outline-light:focus-visible {
+  background-color: var(--color-cream);
+  color: var(--color-forest-green);
+}
+
+/* Subtle Text / Ghost Action */
+.btn--ghost {
+  background-color: transparent;
+  border-color: transparent;
+  color: var(--color-forest-green);
+  padding-inline: var(--space-3);
+}
+
+.btn--ghost:hover,
+.btn--ghost:focus-visible {
+  background-color: var(--color-neutral-100);
+  color: var(--color-terracotta);
+}
+
+.btn--sm {
+  min-height: 36px;
+  padding: 0.5rem 1rem;
+  font-size: var(--text-xs);
+}
+
+/* --------------------------------------------------------------------------
+   3. Forms, Inputs & Feedback Messages
+   -------------------------------------------------------------------------- */
+.form-group {
+  margin-bottom: var(--space-6);
+}
+
+.form-label {
+  display: block;
+  margin-bottom: var(--space-2);
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  color: var(--color-charcoal);
+}
+
+.form-control,
+.form-select,
+.form-textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.7rem 0.9rem;
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  color: var(--color-charcoal);
+  background-color: var(--color-surface, #ffffff);
+  border: 1px solid var(--color-neutral-400);
+  border-radius: var(--radius-md);
+  box-shadow: 0 1px 2px rgba(21, 43, 30, 0.05);
+  transition: border-color var(--duration-fast) var(--ease-standard),
+              box-shadow var(--duration-base) var(--ease-editorial),
+              background-color var(--duration-fast) var(--ease-standard),
+              transform var(--duration-base) var(--ease-editorial);
+}
+
+.form-textarea {
+  min-height: 112px;
+  resize: vertical;
+}
+
+.form-control:hover,
+.form-select:hover,
+.form-textarea:hover {
+  border-color: rgba(31, 61, 43, 0.45);
+}
+
+.form-control:focus,
+.form-select:focus,
+.form-textarea:focus {
+  outline: none;
+  border-color: var(--color-forest-green);
+  background-color: var(--color-surface, #ffffff);
+  box-shadow: 0 0 0 4px rgba(31, 61, 43, 0.13),
+              0 8px 20px rgba(31, 61, 43, 0.08);
+  transform: translateY(-1px);
+}
+
+.form-control:disabled,
+.form-select:disabled,
+.form-textarea:disabled {
+  background-color: var(--color-neutral-100, #efeae0);
+  color: var(--color-neutral-600, #5e5a52);
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.form-control.is-invalid,
+.form-select.is-invalid,
+.form-textarea.is-invalid {
+  border-color: var(--color-terracotta);
+  background-color: var(--color-error-bg);
+}
+
+.form-error {
+  margin-top: var(--space-2);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  color: var(--color-error-ink);
+}
+
+/* Feedback Alerts / Flash Banners */
+.alert {
+  padding: var(--space-4) var(--space-6);
+  margin-bottom: var(--space-6);
+  border-left: 3px solid currentColor;
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+}
+
+.alert--success {
+  background-color: var(--color-success-bg);
+  color: var(--color-success-ink);
+  border-left-color: var(--color-success-border);
+}
+
+.alert--error {
+  background-color: var(--color-error-bg);
+  color: var(--color-error-ink);
+  border-left-color: var(--color-error-border);
+}
+
+.alert--warning {
+  background-color: var(--color-warning-bg);
+  color: var(--color-warning-ink);
+  border-left-color: var(--color-warning-border);
+}
+
+/* --------------------------------------------------------------------------
+   4. Navigation, Editorial Header & Footer
+   -------------------------------------------------------------------------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-header);
+  background-color: var(--color-off-white);
+  border-bottom: var(--border-hairline);
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+  min-height: 76px;
+}
+
+.brand-wordmark {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  letter-spacing: var(--tracking-tight);
+  color: var(--color-forest-green);
+  white-space: nowrap;
+}
+
+.nav-list {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding-block: var(--space-2);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-wide);
+  color: var(--color-charcoal);
+  white-space: nowrap;
+}
+
+/* Pill hover treatment for plain text nav links (never animated underlines) */
+.nav-link:not(.btn) {
+  padding: var(--space-2) var(--space-2);
+  margin-block: calc(var(--space-2) * -1);
+  border-radius: var(--radius-pill);
+  transition: color var(--duration-fast) var(--ease-standard),
+              background-color var(--duration-fast) var(--ease-standard),
+              transform var(--duration-base) var(--ease-editorial);
+}
+
+.nav-link:not(.btn):hover,
+.nav-link:not(.btn):focus-visible {
+  color: var(--color-forest-green);
+  background-color: rgba(31, 61, 43, 0.07);
+  transform: translateY(-1px);
+}
+
+.nav-link:not(.btn)[aria-current="page"] {
+  color: var(--color-forest-green);
+  background-color: rgba(31, 61, 43, 0.1);
+}
+
+.nav-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  background: transparent;
+  border: 1px solid var(--color-neutral-200);
+  border-radius: var(--radius-sm);
+  color: var(--color-charcoal);
+  cursor: pointer;
+}
+
+.site-footer {
+  background-color: var(--color-forest-green);
+  color: var(--color-cream);
+  padding-block: var(--space-16) var(--space-8);
+  border-top: 1px solid var(--color-forest-green-soft);
+}
+
+.site-footer__bottom {
+  margin-top: var(--space-12);
+  padding-top: var(--space-6);
+  border-top: 1px solid rgba(232, 220, 196, 0.2);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-4);
+  font-size: var(--text-xs);
+  color: var(--color-cream-muted);
+}
+
+/* --------------------------------------------------------------------------
+   5. Sneaker Product Presentation & Editorial Cards
+   -------------------------------------------------------------------------- */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-8);
+}
+
+.product-card {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-surface, #ffffff);
+  border: var(--border-hairline);
+  border-radius: var(--radius-lg, 12px);
+  overflow: hidden;
+}
+
+.product-card__media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  padding: var(--space-4, 1rem);
+  background-color: #ffffff;
+  display: block;
+}
+
+.product-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+
+.product-card__badge {
+  position: absolute;
+  top: var(--space-3);
+  left: var(--space-3);
+  padding: 0.3rem 0.7rem;
+  background-color: rgba(251, 248, 242, 0.94);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  color: var(--color-forest-green);
+  border: 1px solid var(--color-forest-green);
+  border-radius: var(--radius-pill);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  box-shadow: 0 6px 16px rgba(21, 43, 30, 0.12);
+}
+
+.product-card__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: var(--space-5, 1.25rem) var(--space-6) var(--space-6);
+}
+
+.product-card__meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-3);
+  margin-bottom: var(--space-2);
+}
+
+.product-card__title {
+  margin: 0;
+  font-family: var(--font-display, 'Ledger', Georgia, serif);
+  font-size: 1.3rem;
+  font-weight: var(--weight-regular);
+  line-height: 1.25;
+  color: var(--color-charcoal);
+}
+
+.product-card__price {
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  font-weight: var(--weight-bold);
+  color: var(--color-forest-green);
+  white-space: nowrap;
+}
+
+.product-card__actions {
+  margin-top: auto;
+  padding-top: var(--space-4);
+  display: flex;
+  gap: var(--space-3);
+}
+
+.product-card__footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-3, 0.75rem);
+  padding-top: var(--space-4, 1rem);
+  margin-top: var(--space-3, 0.75rem);
+  border-top: 1px solid var(--color-border, #e5dec9);
+}
+
+.product-card__desc {
+  color: var(--color-neutral-600, #5e5a52);
+  font-size: 0.92rem;
+  line-height: 1.55;
+  margin: var(--space-2, 0.5rem) 0 0;
+  flex: 1;
+}
+
+/* Size / Variant Selector Pills */
+.size-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.size-option {
+  min-width: 52px;
+  min-height: 40px;
+  padding: 0.4rem 0.75rem;
+  border: 1px solid var(--color-neutral-400);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-charcoal);
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  cursor: pointer;
+  transition: var(--transition-colors);
+}
+
+.size-option:hover,
+.size-option[aria-pressed="true"] {
+  background-color: var(--color-forest-green);
+  border-color: var(--color-forest-green);
+  color: var(--color-cream);
+}
+
+/* --------------------------------------------------------------------------
+   6. Editorial Modals & Overlays
+   -------------------------------------------------------------------------- */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-backdrop);
+  background-color: rgba(30, 30, 28, 0.58);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--duration-base) var(--ease-standard),
+              visibility var(--duration-base) var(--ease-standard);
+}
+
+.modal-backdrop.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  z-index: var(--z-modal);
+  width: min(560px, calc(100% - 2 * var(--gutter)));
+  max-height: calc(100vh - 3rem);
+  overflow-y: auto;
+  padding: var(--space-8);
+  background-color: var(--color-off-white);
+  color: var(--color-charcoal);
+  border: 1px solid var(--color-forest-green);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-overlay);
+  transform: translate(-50%, calc(-50% + 12px));
+  opacity: 0;
+  visibility: hidden;
+  transition: transform var(--duration-base) var(--ease-editorial),
+              opacity var(--duration-base) var(--ease-standard),
+              visibility var(--duration-base) var(--ease-standard);
+}
+
+.modal.is-open {
+  transform: translate(-50%, -50%);
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding-bottom: var(--space-4);
+  margin-bottom: var(--space-6);
+  border-bottom: var(--border-hairline);
+}
+
+.modal__close {
+  min-width: 36px;
+  min-height: 36px;
+  background: transparent;
+  border: 1px solid var(--color-neutral-200);
+  border-radius: var(--radius-sm);
+  color: var(--color-charcoal);
+  font-size: var(--text-lg);
+  line-height: 1;
+  cursor: pointer;
+  transition: var(--transition-colors);
+}
+
+.modal__close:hover,
+.modal__close:focus-visible {
+  background-color: var(--color-forest-green);
+  border-color: var(--color-forest-green);
+  color: var(--color-cream);
+}
+
+.modal__footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-3);
+  margin-top: var(--space-6);
+  padding-top: var(--space-4);
+  border-top: var(--border-hairline);
+}
+
+/* --------------------------------------------------------------------------
+   7. ANY STEP ANY STYLE Brand Wordmark & Editorial Micro-Interactions
+   -------------------------------------------------------------------------- */
+.brand-wordmark {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  line-height: 1;
+  transition: opacity var(--duration-fast) var(--ease-standard),
+              transform var(--duration-base) var(--ease-editorial);
+}
+
+.brand-wordmark:hover {
+  opacity: 0.94;
+  transform: translateY(-1px);
+}
+
+.brand-mark {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0.18rem;
+  line-height: 1;
+}
+
+.brand-mark__primary {
+  font-family: var(--font-sans);
+  font-weight: var(--weight-black);
+  font-size: 1.06rem;
+  line-height: 1;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.brand-mark__line {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.brand-mark__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--color-terracotta);
+  flex-shrink: 0;
+  box-shadow: 0 0 0 3px rgba(201, 111, 79, 0.18);
+}
+
+.brand-mark__accent {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: var(--weight-regular);
+  font-size: 1.22rem;
+  line-height: 1;
+  letter-spacing: 0.015em;
+}
+
+.brand-mark--dark .brand-mark__primary,
+.brand-mark--dark .brand-mark__accent {
+  color: var(--color-forest-green);
+}
+
+.brand-mark--light .brand-mark__primary,
+.brand-mark--light .brand-mark__accent {
+  color: var(--color-cream);
+}
+
+/* Glassmorphic Header — dim + blur backdrop, elevation on scroll */
+.site-header {
+  background-color: rgba(247, 244, 238, 0.82);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  transition: box-shadow var(--duration-base) var(--ease-standard),
+              background-color var(--duration-base) var(--ease-standard);
+}
+
+.site-header.is-scrolled {
+  background-color: rgba(247, 244, 238, 0.94);
+  box-shadow: 0 10px 30px rgba(31, 61, 43, 0.1);
+}
+
+/* --------------------------------------------------------------------------
+   7b. Floating Hover Elevation System — Rise, Enlarge, Layered Shadow
+       Movement + depth only: never animated underlines or drawn borders.
+   -------------------------------------------------------------------------- */
+.btn {
+  transition: var(--transition-colors),
+              transform var(--duration-base) var(--ease-editorial),
+              box-shadow var(--duration-base) var(--ease-editorial);
+  box-shadow: 0 1px 2px rgba(21, 43, 30, 0.06);
+}
+
+.btn:hover,
+.btn:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: var(--float-control);
+}
+
+.btn:active {
+  transform: translateY(0) scale(0.985);
+  box-shadow: 0 1px 3px rgba(21, 43, 30, 0.14);
+}
+
+.btn--ghost {
+  box-shadow: none;
+}
+
+.btn--ghost:hover,
+.btn--ghost:focus-visible {
+  box-shadow: 0 4px 12px rgba(31, 61, 43, 0.08);
+}
+
+/* Scroll-Reveal Motion System (must precede the float rules so hover wins) */
+.reveal-up {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.65s var(--ease-editorial),
+              transform 0.65s var(--ease-editorial);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.reveal-up.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* --- Cards: gentle rise + slight scale + layered shadow ------------------- */
+.card,
+.product-card,
+.shoe-carousel__item,
+.collection-card,
+.cart-item-card,
+.order-card,
+.receipt-sheet,
+.auth-card {
+  box-shadow: var(--float-rest);
+  transition: transform var(--duration-float) var(--ease-editorial),
+              box-shadow var(--duration-float) var(--ease-editorial),
+              border-color var(--duration-base) var(--ease-standard);
+  will-change: transform;
+}
+
+.card:hover,
+.card:focus-within,
+.product-card:hover,
+.product-card:focus-within,
+.shoe-carousel__item:hover,
+.shoe-carousel__item:focus-within,
+.collection-card:hover,
+.collection-card:focus-within,
+.cart-item-card:hover,
+.order-card:hover,
+.receipt-sheet:hover,
+.auth-card:hover {
+  transform: translateY(-7px) scale(1.015);
+  box-shadow: var(--float-hover);
+  border-color: rgba(31, 61, 43, 0.32);
+  z-index: var(--z-elevated);
+}
+
+/* Subtle image zoom inside floating cards */
+.product-card__media,
+.shoe-carousel__item > a,
+.cart-item-card__img,
+.collection-card__media {
+  overflow: hidden;
+}
+
+.product-card img,
+.shoe-carousel__item img,
+.cart-item-card__img img,
+.collection-card__media img {
+  transition: transform var(--duration-slow) var(--ease-editorial);
+}
+
+.product-card:hover img,
+.product-card:focus-within img,
+.shoe-carousel__item:hover img,
+.shoe-carousel__item:focus-within img,
+.cart-item-card:hover .cart-item-card__img img,
+.collection-card:hover .collection-card__media img {
+  transform: scale(1.06);
+}
+
+/* --- Sticky summary panels: elevation only, no lift (they stay pinned) ---- */
+.cart-summary,
+.checkout-summary,
+.track-lookup-card,
+.track-result-card {
+  box-shadow: var(--float-rest);
+  transition: box-shadow var(--duration-float) var(--ease-editorial);
+}
+
+.cart-summary:hover,
+.checkout-summary:hover,
+.track-lookup-card:hover,
+.track-result-card:hover {
+  box-shadow: var(--float-hover);
+}
+
+/* --- Interactive controls: chips, pills, steppers, pagination ------------- */
+.filter-chip,
+.size-option,
+.variant-chip,
+.pagination__link,
+.stock-badge,
+.badge,
+.shoe-carousel__btn {
+  transition: transform var(--duration-base) var(--ease-editorial),
+              box-shadow var(--duration-base) var(--ease-editorial),
+              background-color var(--duration-fast) var(--ease-standard),
+              color var(--duration-fast) var(--ease-standard),
+              border-color var(--duration-fast) var(--ease-standard);
+}
+
+.filter-chip:hover,
+.filter-chip:focus-visible,
+.size-option:hover,
+.size-option:focus-visible,
+.variant-chip:hover,
+.variant-chip:focus-visible,
+.pagination__link:hover,
+.pagination__link:focus-visible,
+.shoe-carousel__btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(31, 61, 43, 0.14);
+}
+
+.filter-chip:active,
+.size-option:active,
+.variant-chip:active,
+.pagination__link:active,
+.shoe-carousel__btn:active:not(:disabled) {
+  transform: translateY(0) scale(0.97);
+}
+
+/* --- Dashboard elements (admin KPIs, panels, report cards) --------------- */
+.ops-kpi,
+.ops-panel,
+.report-kpi,
+.ops-alert-item {
+  transition: transform var(--duration-float) var(--ease-editorial),
+              box-shadow var(--duration-float) var(--ease-editorial),
+              border-color var(--duration-base) var(--ease-standard);
+  box-shadow: 0 2px 6px rgba(21, 43, 30, 0.05);
+}
+
+.ops-kpi:hover,
+.ops-panel:hover,
+.report-kpi:hover,
+.ops-alert-item:hover {
+  transform: translateY(-5px) scale(1.01);
+  box-shadow: var(--float-hover);
+  border-color: rgba(31, 61, 43, 0.28);
+}
+
+.ops-kpi--featured:hover,
+.report-kpi--primary:hover {
+  box-shadow: var(--float-hover-dark);
+  border-color: rgba(232, 220, 196, 0.3);
+}
+
+/* Admin rail navigation: soft lift, no lines */
+body.ops-shell .ops-nav a {
+  transition: background-color var(--duration-fast) var(--ease-standard),
+              color var(--duration-fast) var(--ease-standard),
+              transform var(--duration-base) var(--ease-editorial),
+              box-shadow var(--duration-base) var(--ease-editorial);
+}
+
+body.ops-shell .ops-nav a:hover {
+  transform: translateX(4px);
+  box-shadow: 0 6px 16px rgba(8, 18, 12, 0.24);
+}
+
+/* Tables: calm row highlight */
+.ops-table tbody tr,
+.receipt-table tbody tr,
+.track-items-table tbody tr {
+  transition: background-color var(--duration-fast) var(--ease-standard);
+}
+
+.ops-table tbody tr:hover,
+.receipt-table tbody tr:hover,
+.track-items-table tbody tr:hover {
+  background-color: rgba(232, 220, 196, 0.3);
+}
+
+/* Smooth Alert Entrance */
+@keyframes omsSlideFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.alert {
+  animation: omsSlideFadeIn 0.35s var(--ease-editorial) both;
+  border-left-width: 4px;
+  box-shadow: 0 2px 10px rgba(21, 43, 30, 0.05);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-up {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .form-control,
+  .form-select,
+  .form-textarea,
+  .form-control:focus,
+  .form-select:focus,
+  .form-textarea:focus,
+  .nav-link:not(.btn):hover,
+  .nav-link:not(.btn):focus-visible,
+  .card:hover,
+  .card:focus-within,
+  .product-card:hover,
+  .product-card:focus-within,
+  .shoe-carousel__item:hover,
+  .shoe-carousel__item:focus-within,
+  .collection-card:hover,
+  .collection-card:focus-within,
+  .cart-item-card:hover,
+  .order-card:hover,
+  .receipt-sheet:hover,
+  .auth-card:hover,
+  .auth-card:focus-within,
+  .ops-kpi:hover,
+  .ops-panel:hover,
+  .report-kpi:hover,
+  .ops-alert-item:hover,
+  .filter-chip:hover,
+  .filter-chip:focus-visible,
+  .size-option:hover,
+  .size-option:focus-visible,
+  .variant-chip:hover,
+  .variant-chip:focus-visible,
+  .pagination__link:hover,
+  .pagination__link:focus-visible,
+  .shoe-carousel__btn:hover,
+  .btn:hover,
+  .btn:focus-visible,
+  .btn:active,
+  .ops-nav a:hover {
+    transform: none;
+  }
+  .product-gallery__main:hover,
+  .hero-editorial__frame:hover {
+    transform: none;
+  }
+  .product-card:hover img,
+  .product-card:focus-within img,
+  .shoe-carousel__item:hover img,
+  .shoe-carousel__item:focus-within img,
+  .collection-card:hover .collection-card__media img,
+  .cart-item-card:hover .cart-item-card__img img,
+  .product-gallery__main:hover img,
+  .hero-editorial__frame:hover .hero-editorial__media img {
+    transform: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   8. ANY STEP ANY STYLE Admin Workspace Polish (.ops-shell)
+   -------------------------------------------------------------------------- */
+.ops-main {
+  animation: omsSlideFadeIn 0.45s var(--ease-editorial) both;
+}
+
+.ops-rail__brand {
+  letter-spacing: 0.02em;
+}
