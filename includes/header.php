@@ -46,12 +46,17 @@ $flashMessages = consumeFlashMessages();
     </div>
   </header>
 
-  <?php if ($flashMessages !== []): ?>
+  <?php
+    $visibleFlashMessages = array_values(array_filter(
+        $flashMessages,
+        static fn (array $flash): bool => ($flash['type'] ?? 'warning') !== 'success'
+    ));
+  ?>
+  <?php if ($visibleFlashMessages !== []): ?>
     <div class="container" style="padding-top: var(--space-4);">
-      <?php foreach ($flashMessages as $flash): ?>
+      <?php foreach ($visibleFlashMessages as $flash): ?>
         <?php
           $alertClass = match ($flash['type'] ?? 'warning') {
-              'success' => 'alert--success',
               'error'   => 'alert--error',
               default   => 'alert--warning',
           };

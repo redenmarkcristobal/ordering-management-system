@@ -26,8 +26,10 @@
       return;
     }
 
-    if (message) {
-      renderFeedback(feedbackEl, isError ? 'error' : 'success', message);
+    if (isError && message) {
+      renderFeedback(feedbackEl, 'error', message);
+    } else if (feedbackEl) {
+      feedbackEl.innerHTML = '';
     }
 
     const countEl = document.querySelector('[data-cart-item-count]');
